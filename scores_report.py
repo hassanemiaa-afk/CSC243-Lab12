@@ -5,14 +5,10 @@ def main():
         with open("scores.txt") as file:
             for line in file:
                 fields = line.strip().split(",")
-                if len(fields) != 2:
-                    continue
-                name = fields[0]
-                try:
+                if len(fields) == 2 and fields[1].isdigit():
+                    name = fields[0]
                     score = int(fields[1])
-                except ValueError:
-                    continue
-                records.append([name, score])
+                    records.append([name, score])
     except FileNotFoundError:
         print("File not found.")
         return
